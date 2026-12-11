@@ -5,46 +5,96 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Scholarship Eligibility System</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#202b40}
-header{background:#14213d;color:white;text-align:center;padding:35px 15px;border-bottom:5px solid #e9b44c}
-header h1{margin:10px 0;font-size:28px}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f3f5fa;color:#202b40
+}
+header{
+ background:#14213d;color:white;text-align:center;
+ padding:35px 15px;border-bottom:5px solid #e9b44c
+}
+header h1{margin:12px 0;font-size:28px}
 header p{color:#dce4f2}
-main{max-width:850px;margin:30px auto;padding:15px}
-.card{background:white;padding:25px;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 15px #00000010}
+main{max-width:1050px;margin:30px auto;padding:15px}
+.card{
+ background:white;padding:24px;border-radius:12px;
+ margin-bottom:22px;box-shadow:0 4px 15px #00000010
+}
 h2{color:#14213d;margin-top:0}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-input{width:100%;padding:12px;border:1px solid #ccd2df;border-radius:7px;font-size:15px}
-button{padding:12px 20px;border:0;border-radius:7px;background:#2457a6;color:white;font-weight:bold;cursor:pointer;margin-top:18px}
+label{display:block;font-weight:bold;margin:13px 0 6px}
+input{
+ width:100%;padding:12px;border:1px solid #ccd2df;
+ border-radius:7px;font-size:15px
+}
+button{
+ padding:12px 18px;border:0;border-radius:7px;
+ background:#2457a6;color:white;font-weight:bold;
+ cursor:pointer;margin-top:16px
+}
 button:hover{background:#14213d}
-.result{display:none;padding:15px;margin-top:18px;border-radius:8px;font-weight:bold}
+.criteria{
+ background:#f7f8fc;padding:15px;border-radius:8px;
+ line-height:1.9
+}
+.result{
+ display:none;padding:15px;margin-top:18px;
+ border-radius:8px;font-weight:bold
+}
 .success{display:block;background:#e4f7eb;color:#14713d}
 .failure{display:block;background:#ffe9e9;color:#b52b2b}
-.criteria{background:#f7f8fc;padding:15px;border-radius:8px;line-height:1.8}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}
-th{background:#14213d;color:white}
+.lists{
+ display:grid;grid-template-columns:1fr 1fr;gap:20px
+}
+.list-card{
+ background:white;padding:20px;border-radius:12px;
+ box-shadow:0 4px 15px #00000010;min-width:0
+}
+.list-card h2{font-size:19px}
+.eligible-title{color:#16834a}
+.not-title{color:#c0393b}
 .table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{
+ padding:11px;border-bottom:1px solid #ddd;
+ text-align:left;font-size:13px
+}
+th{background:#14213d;color:white}
+.empty{text-align:center;color:#687386;padding:20px}
+.badge{
+ display:inline-block;padding:5px 9px;
+ border-radius:20px;font-size:11px;font-weight:bold
+}
+.green{background:#e4f7eb;color:#14713d}
+.red{background:#ffe9e9;color:#b52b2b}
 footer{text-align:center;padding:20px;color:#687386}
-@media(max-width:600px){header h1{font-size:23px}.card{padding:17px}}
+@media(max-width:750px){
+ .lists{grid-template-columns:1fr}
+ header h1{font-size:23px}
+ .card{padding:17px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <p>BINARY MAVERICKS</p>
 <h1>Student Scholarship Eligibility System</h1>
-<p>Check your scholarship eligibility easily</p>
+<p>Smart Student Scholarship Eligibility Checker</p>
 </header>
 
 <main>
+
 <section class="card">
 <h2>Scholarship Eligibility Criteria</h2>
 <div class="criteria">
-✓ Minimum Percentage: 60%<br>
+✓ Minimum CGPA: 6.0 / 10<br>
+✓ Minimum Attendance: 75%<br>
 ✓ Maximum Annual Family Income: ₹2,50,000<br>
-✓ Both conditions must be satisfied.
+✓ All three conditions must be satisfied.
 </div>
 </section>
 
@@ -52,47 +102,121 @@ footer{text-align:center;padding:20px;color:#687386}
 <h2>Enter Student Details</h2>
 
 <form id="studentForm">
+
 <label>Student Name</label>
-<input id="name" type="text" required placeholder="Enter student name">
+<input id="name" required maxlength="50"
+placeholder="Enter student name">
 
 <label>Register Number</label>
-<input id="regno" type="text" required placeholder="Enter register number">
+<input id="regno" required maxlength="20"
+placeholder="Enter register number">
 
 <label>Department</label>
-<input id="department" type="text" required placeholder="Enter department">
+<input id="department" required maxlength="30"
+placeholder="Enter department">
 
-<label>Percentage (%)</label>
-<input id="percentage" type="number" min="0" max="100" step="0.01" required placeholder="Enter percentage">
+<label>CGPA (Out of 10)</label>
+<input id="cgpa" type="number" min="0" max="10"
+step="0.01" required placeholder="Enter CGPA">
 
 <label>Annual Family Income (₹)</label>
-<input id="income" type="number" min="0" required placeholder="Enter annual income">
+<input id="income" type="number" min="0"
+required placeholder="Enter annual income">
+
+<label>Total Working Days</label>
+<input id="working" type="number" min="1"
+required placeholder="Enter total working days">
+
+<label>Number of Days Present</label>
+<input id="present" type="number" min="0"
+required placeholder="Enter days present">
 
 <button type="submit">Check Eligibility</button>
+<button type="reset" style="background:#687386">
+Clear Form
+</button>
+
 </form>
 
 <div id="result" class="result"></div>
 </section>
 
 <section class="card">
-<h2>Student Records</h2>
+<h2>Student Statistics</h2>
+<p>Total Students: <strong id="total">0</strong></p>
+<p>Eligible Students: <strong id="eligibleCount">0</strong></p>
+<p>Non-Eligible Students: <strong id="notEligibleCount">0</strong></p>
+</section>
+
+<div class="lists">
+
+<section class="list-card">
+<h2 class="eligible-title">Eligible Students</h2>
 <div class="table-wrap">
 <table>
 <thead>
 <tr>
 <th>Name</th>
 <th>Register No.</th>
-<th>Department</th>
-<th>Percentage</th>
+<th>CGPA</th>
+<th>Attendance</th>
 <th>Income</th>
-<th>Result</th>
 </tr>
 </thead>
-<tbody id="records">
-<tr><td colspan="6">No records available</td></tr>
+<tbody id="eligibleList">
+<tr><td colspan="5" class="empty">No eligible students</td></tr>
 </tbody>
 </table>
 </div>
 </section>
+
+<section class="list-card">
+<h2 class="not-title">Non-Eligible Students</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Register No.</th>
+<th>CGPA</th>
+<th>Attendance</th>
+<th>Income</th>
+</tr>
+</thead>
+<tbody id="notEligibleList">
+<tr><td colspan="5" class="empty">No non-eligible students</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+
+<section class="card">
+<h2>Search Student</h2>
+<label>Register Number</label>
+<input id="search" placeholder="Enter register number">
+<button type="button" id="searchBtn">Search</button>
+<button type="button" id="showAllBtn"
+style="background:#687386">Show All Students</button>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Register Number</th>
+<th>CGPA</th>
+<th>Attendance</th>
+<th>Eligibility</th>
+</tr>
+</thead>
+<tbody id="searchResults">
+<tr><td colspan="5" class="empty">Search for a student</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
 </main>
 
 <footer>
@@ -100,79 +224,187 @@ Student Scholarship Eligibility System | Binary Mavericks
 </footer>
 
 <script>
+
+const STORAGE_KEY = "scholarshipStudentsV2";
+
 let students = JSON.parse(
-localStorage.getItem("scholarshipStudents") || "[]"
+localStorage.getItem(STORAGE_KEY) || "[]"
 );
 
-function displayStudents(){
-const table=document.getElementById("records");
-
-if(students.length===0){
-table.innerHTML='<tr><td colspan="6">No records available</td></tr>';
-return;
-}
-
-table.innerHTML=students.map(s=>`
-<tr>
-<td>${safe(s.name)}</td>
-<td>${safe(s.regno)}</td>
-<td>${safe(s.department)}</td>
-<td>${s.percentage}%</td>
-<td>₹${s.income.toLocaleString("en-IN")}</td>
-<td>${s.eligible?"Eligible":"Not Eligible"}</td>
-</tr>
-`).join("");
+function isEligible(s){
+return s.cgpa >= 6.0 &&
+s.attendance >= 75 &&
+s.income <= 250000;
 }
 
 function safe(value){
 return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 }[c]));
+}
+
+function saveStudents(){
+localStorage.setItem(
+STORAGE_KEY,JSON.stringify(students)
+);
+}
+
+function studentRows(list){
+if(list.length===0){
+return '<tr><td colspan="5" class="empty">No students found</td></tr>';
+}
+
+return list.map(s=>`
+<tr>
+<td>${safe(s.name)}</td>
+<td>${safe(s.regno)}</td>
+<td>${s.cgpa.toFixed(2)}</td>
+<td>${s.attendance.toFixed(2)}%</td>
+<td>₹${s.income.toLocaleString("en-IN")}</td>
+</tr>
+`).join("");
+}
+
+function displayStudents(){
+
+let eligible=students.filter(isEligible)
+.sort((a,b)=>a.name.localeCompare(b.name));
+
+let notEligible=students.filter(s=>!isEligible(s))
+.sort((a,b)=>a.name.localeCompare(b.name));
+
+document.getElementById("eligibleList").innerHTML=
+studentRows(eligible);
+
+document.getElementById("notEligibleList").innerHTML=
+studentRows(notEligible);
+
+document.getElementById("total").textContent=
+students.length;
+
+document.getElementById("eligibleCount").textContent=
+eligible.length;
+
+document.getElementById("notEligibleCount").textContent=
+notEligible.length;
 }
 
 document.getElementById("studentForm")
 .addEventListener("submit",function(e){
+
 e.preventDefault();
 
 let name=document.getElementById("name").value.trim();
 let regno=document.getElementById("regno").value.trim();
 let department=document.getElementById("department").value.trim();
-let percentage=Number(document.getElementById("percentage").value);
-let income=Number(document.getElementById("income").value);
 
-if(percentage<0 || percentage>100 || income<0){
-alert("Enter valid percentage and income.");
+let cgpa=Number(document.getElementById("cgpa").value);
+let income=Number(document.getElementById("income").value);
+let working=Number(document.getElementById("working").value);
+let present=Number(document.getElementById("present").value);
+
+if(!name || !regno || !department ||
+cgpa<0 || cgpa>10 || income<0 ||
+working<1 || present<0 || present>working){
+alert("Please enter valid student details.");
 return;
 }
 
-if(students.some(s=>s.regno.toLowerCase()===regno.toLowerCase())){
+if(students.some(s=>
+s.regno.toLowerCase()===regno.toLowerCase())){
 alert("Register number already exists.");
 return;
 }
 
-let eligible=percentage>=60 && income<=250000;
+let attendance=(present/working)*100;
 
 let student={
-name,regno,department,percentage,income,eligible
+name,regno,department,cgpa,income,
+working,present,attendance
 };
 
 students.push(student);
-localStorage.setItem(
-"scholarshipStudents",JSON.stringify(students)
-);
+saveStudents();
+
+let eligible=isEligible(student);
 
 let result=document.getElementById("result");
-result.className="result "+(eligible?"success":"failure");
+
+result.className="result "+
+(eligible?"success":"failure");
+
 result.innerHTML=eligible
-?"CONGRATULATIONS! Student is ELIGIBLE for scholarship."
-:"Student is NOT ELIGIBLE for scholarship.";
+?"CONGRATULATIONS! STUDENT IS ELIGIBLE."
+:"STUDENT IS NOT ELIGIBLE.";
 
 displayStudents();
+
 this.reset();
+
+});
+
+document.getElementById("searchBtn")
+.addEventListener("click",function(){
+
+let term=document.getElementById("search")
+.value.trim().toLowerCase();
+
+let found=students.filter(s=>
+s.regno.toLowerCase().includes(term));
+
+let table=document.getElementById("searchResults");
+
+if(found.length===0){
+table.innerHTML=
+'<tr><td colspan="5" class="empty">No student found</td></tr>';
+return;
+}
+
+table.innerHTML=found.map(s=>`
+<tr>
+<td>${safe(s.name)}</td>
+<td>${safe(s.regno)}</td>
+<td>${s.cgpa.toFixed(2)}</td>
+<td>${s.attendance.toFixed(2)}%</td>
+<td>
+<span class="badge ${isEligible(s)?"green":"red"}">
+${isEligible(s)?"Eligible":"Not Eligible"}
+</span>
+</td>
+</tr>
+`).join("");
+
+});
+
+document.getElementById("showAllBtn")
+.addEventListener("click",function(){
+
+document.getElementById("search").value="";
+
+document.getElementById("searchResults").innerHTML=
+students.length ? students.map(s=>`
+<tr>
+<td>${safe(s.name)}</td>
+<td>${safe(s.regno)}</td>
+<td>${s.cgpa.toFixed(2)}</td>
+<td>${s.attendance.toFixed(2)}%</td>
+<td>
+<span class="badge ${isEligible(s)?"green":"red"}">
+${isEligible(s)?"Eligible":"Not Eligible"}
+</span>
+</td>
+</tr>
+`).join("") :
+'<tr><td colspan="5" class="empty">No students available</td></tr>';
+
 });
 
 displayStudents();
+
 </script>
 
 </body>
