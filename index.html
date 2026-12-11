@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Scholarship Eligibility System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#202b40}
+header{background:#14213d;color:white;text-align:center;padding:35px 15px;border-bottom:5px solid #e9b44c}
+header h1{margin:10px 0;font-size:28px}
+header p{color:#dce4f2}
+main{max-width:850px;margin:30px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:12px;margin-bottom:20px;box-shadow:0 4px 15px #00000010}
+h2{color:#14213d;margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid #ccd2df;border-radius:7px;font-size:15px}
+button{padding:12px 20px;border:0;border-radius:7px;background:#2457a6;color:white;font-weight:bold;cursor:pointer;margin-top:18px}
+button:hover{background:#14213d}
+.result{display:none;padding:15px;margin-top:18px;border-radius:8px;font-weight:bold}
+.success{display:block;background:#e4f7eb;color:#14713d}
+.failure{display:block;background:#ffe9e9;color:#b52b2b}
+.criteria{background:#f7f8fc;padding:15px;border-radius:8px;line-height:1.8}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}
+th{background:#14213d;color:white}
+.table-wrap{overflow-x:auto}
+footer{text-align:center;padding:20px;color:#687386}
+@media(max-width:600px){header h1{font-size:23px}.card{padding:17px}}
+</style>
+</head>
+<body>
+
+<header>
+<p>BINARY MAVERICKS</p>
+<h1>Student Scholarship Eligibility System</h1>
+<p>Check your scholarship eligibility easily</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Scholarship Eligibility Criteria</h2>
+<div class="criteria">
+✓ Minimum Percentage: 60%<br>
+✓ Maximum Annual Family Income: ₹2,50,000<br>
+✓ Both conditions must be satisfied.
+</div>
+</section>
+
+<section class="card">
+<h2>Enter Student Details</h2>
+
+<form id="studentForm">
+<label>Student Name</label>
+<input id="name" type="text" required placeholder="Enter student name">
+
+<label>Register Number</label>
+<input id="regno" type="text" required placeholder="Enter register number">
+
+<label>Department</label>
+<input id="department" type="text" required placeholder="Enter department">
+
+<label>Percentage (%)</label>
+<input id="percentage" type="number" min="0" max="100" step="0.01" required placeholder="Enter percentage">
+
+<label>Annual Family Income (₹)</label>
+<input id="income" type="number" min="0" required placeholder="Enter annual income">
+
+<button type="submit">Check Eligibility</button>
+</form>
+
+<div id="result" class="result"></div>
+</section>
+
+<section class="card">
+<h2>Student Records</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Register No.</th>
+<th>Department</th>
+<th>Percentage</th>
+<th>Income</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody id="records">
+<tr><td colspan="6">No records available</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+
+<footer>
+Student Scholarship Eligibility System | Binary Mavericks
+</footer>
+
+<script>
+let students = JSON.parse(
+localStorage.getItem("scholarshipStudents") || "[]"
+);
+
+function displayStudents(){
+const table=document.getElementById("records");
+
+if(students.length===0){
+table.innerHTML='<tr><td colspan="6">No records available</td></tr>';
+return;
+}
+
+table.innerHTML=students.map(s=>`
+<tr>
+<td>${safe(s.name)}</td>
+<td>${safe(s.regno)}</td>
+<td>${safe(s.department)}</td>
+<td>${s.percentage}%</td>
+<td>₹${s.income.toLocaleString("en-IN")}</td>
+<td>${s.eligible?"Eligible":"Not Eligible"}</td>
+</tr>
+`).join("");
+}
+
+function safe(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+document.getElementById("studentForm")
+.addEventListener("submit",function(e){
+e.preventDefault();
+
+let name=document.getElementById("name").value.trim();
+let regno=document.getElementById("regno").value.trim();
+let department=document.getElementById("department").value.trim();
+let percentage=Number(document.getElementById("percentage").value);
+let income=Number(document.getElementById("income").value);
+
+if(percentage<0 || percentage>100 || income<0){
+alert("Enter valid percentage and income.");
+return;
+}
+
+if(students.some(s=>s.regno.toLowerCase()===regno.toLowerCase())){
+alert("Register number already exists.");
+return;
+}
+
+let eligible=percentage>=60 && income<=250000;
+
+let student={
+name,regno,department,percentage,income,eligible
+};
+
+students.push(student);
+localStorage.setItem(
+"scholarshipStudents",JSON.stringify(students)
+);
+
+let result=document.getElementById("result");
+result.className="result "+(eligible?"success":"failure");
+result.innerHTML=eligible
+?"CONGRATULATIONS! Student is ELIGIBLE for scholarship."
+:"Student is NOT ELIGIBLE for scholarship.";
+
+displayStudents();
+this.reset();
+});
+
+displayStudents();
+</script>
+
+</body>
+</html>
